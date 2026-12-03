@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    database: METROEATS
+    schema: RAW
+    description: MetroEats export from the 5 course CSV files, loaded as is (no cleaning).
+    tables:
+      - name: customers
+      - name: drivers
+      - name: menu_items
+      - name: restaurants
+      - name: orders
