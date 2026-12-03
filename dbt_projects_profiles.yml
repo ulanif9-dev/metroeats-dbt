@@ -1,0 +1,14 @@
+# The dbt_projects_profiles.yml works the same way as profiles.yml, but is specifically for dbt projects in Snowflake.
+# This allows your team to work seamlessly between local setups (~/.dbt/profiles.yml) and Snowflake.
+# You can rename this file to profiles.yml if you only work in Snowflake.
+
+metroeats:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      role: ACCOUNTADMIN
+      warehouse: COMPUTE_WH
+      database: METROEATS
+      schema: DBT_DEV
+      threads: 8
