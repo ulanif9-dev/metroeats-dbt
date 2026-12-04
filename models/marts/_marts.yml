@@ -11,7 +11,7 @@ models:
 
       - name: customer_key
         tests:
-          # If this fails, some order lines cannot be linked to a customer version.
+          # If this fails, some order lines cannot be linked to a customer version, so their sales would drop out of loyalty tier reports.
           # All historical orders need a matching customer version.
           - not_null
 
@@ -23,7 +23,7 @@ models:
 
       - name: order_status
         tests:
-          # If this fails, unexpected statuses may affect completed order reporting.
+          # If this fails, orders with an unexpected status would be left out of delivered revenue and would make cancellation rates unreliable.
           # Cancelled orders are retained but excluded from delivered revenue.
           - accepted_values:
               values: ['Delivered', 'Cancelled']
