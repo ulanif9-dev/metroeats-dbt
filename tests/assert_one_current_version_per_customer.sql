@@ -1,4 +1,5 @@
 -- If this fails, a customer has no current version or multiple current versions.
+-- The Bronze-to-Silver simulation should leave exactly one current customer version.
 
 SELECT
     customer_id,
