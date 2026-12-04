@@ -1,4 +1,4 @@
--- If this fails, a customer has no current version or multiple current versions.
+-- If this fails, a customer has no current version or several current versions, so current-tier customer counts would miss that customer or count them twice.
 -- The Bronze-to-Silver simulation should leave exactly one current customer version.
 
 SELECT
