@@ -6,21 +6,25 @@ models:
       - name: order_line_key
         tests:
           # If this fails, quantities and revenue from the same order line may be counted more than once.
+          # The cleaned fact should contain 5,008 distinct line keys.
           - unique
 
       - name: customer_key
         tests:
           # If this fails, some order lines cannot be linked to a customer version.
+          # All historical orders need a matching customer version.
           - not_null
 
       - name: is_restaurant_mismatch
         tests:
           # If this fails, missing flags may cause the restaurant mismatch rate to be underestimated.
+          # The mismatch issue affects most delivered lines, so unknown flags matter.
           - not_null
 
       - name: order_status
         tests:
           # If this fails, unexpected statuses may affect completed order reporting.
+          # Cancelled orders are retained but excluded from delivered revenue.
           - accepted_values:
               values: ['Delivered', 'Cancelled']
 
@@ -29,11 +33,13 @@ models:
       - name: order_id
         tests:
           # If this fails, the same order may be counted more than once.
+          # The 2,600 orders must each contribute only one tip.
           - unique
 
       - name: date_key
         tests:
           # If this fails, orders may be excluded from monthly or weekly reports, understating revenue.
+          # The date dimension covers the 401 days in the extract.
           - relationships:
               to: ref('dim_date')
               field: date_key
@@ -43,4 +49,5 @@ models:
       - name: order_id
         tests:
           # If this fails, conflicting order details may split one order into multiple rows.
+          # Order-level attributes were checked for conflicts before aggregation.
           - unique
