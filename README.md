@@ -198,7 +198,7 @@ DIVIDE(
 
 Order counts come from `fct_orders` (order grain) and revenue comes from `fct_order_lines` (line grain). Two text measures, `Revenue Display` and `Orders Display` (`FORMAT` of the measures above), exist only so the KPI card shows full numbers instead of "86.2K". Report-only calculated columns: `DIM_DATE[Year Month]`, `DIM_RESTAURANT[Restaurant Label]`, `DIM_CUSTOMER[Tier Order]` and `DIM_CUSTOMER[Loyalty Tier]` (a copy of `loyalty_tier` sorted by `Tier Order`).
 
-**Highlighted insight.** A higher loyalty tier does not indicate a more valuable customer. Gold customers spend less per order than Silver customers ($37.91 compared with $38.69), and they also order the least often, at 11.20 orders per customer. As a result, revenue per Gold customer ($425) is nearly equal to that of Bronze ($420), while Silver generates the highest revenue per customer ($446). The initial hypothesis was that Gold customers order more frequently; the data does not support this hypothesis.
+**Highlighted insight.** Loyalty tier is not a good proxy for customer value. Revenue per customer is order frequency multiplied by average order value (AOV), and Gold does not lead on either driver. Gold's AOV is $37.91, lower than Silver's $38.69, and Gold has the lowest order frequency at 11.20 orders per customer. Bronze has the lowest AOV ($36.11) but the highest frequency (11.63). Its higher frequency makes up for the lower AOV, so Bronze ($420 per customer) ends up almost level with Gold ($425). Silver is the highest-value segment at $446. The starting hypothesis was that Gold customers order more often. The data does not support it.
 
 | Tier | Customers | Orders per customer | Avg order value | Revenue per customer |
 | --- | --- | --- | --- | --- |
@@ -208,9 +208,9 @@ Order counts come from `fct_orders` (order grain) and revenue comes from `fct_or
 
 *Delivered orders only, suspect quantity lines excluded; tier at time of order.*
 
-**Recommended action.** Before MetroEats adds further Gold benefits, the criteria for assigning tiers should be reviewed. A single Gold-only offer, such as free delivery above a minimum basket value, could then be tested to measure whether it increases order value or order frequency.
+**Business implication.** MetroEats should review how tiers are assigned before it spends more on Gold benefits, because the current rules do not separate high-value customers from the rest. The next step is a controlled test. One Gold-only benefit, such as free delivery above a basket threshold, goes to a test group, a control group gets nothing new, and the two groups are compared on AOV and order frequency.
 
-**Limitations of this insight.** The differences between tiers are small (about 6%), and no significance test was performed. In addition, the tier history in this dataset is simulated. The finding should therefore be treated as a signal for further investigation rather than a final conclusion.
+**Limitations of this insight.** The gap between segments is small, about 6% in revenue per customer, and no significance test was run. The tier history is also simulated. For these reasons, the result is a signal for further analysis, not a final conclusion.
 
 ## 8. Assumptions and limitations
 
