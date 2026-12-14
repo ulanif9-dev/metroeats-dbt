@@ -166,6 +166,7 @@ Built in Power BI Desktop. The repository holds `dashboard/MetroEats_M4_Dashboar
 - Q2 column chart: average order value by loyalty tier at time of order, ordered Bronze, Silver, Gold.
 - Q3 line chart: cancellation rate by month, with the same partial-month note.
 - Q4 bar chart: top 10 restaurants by delivered revenue (Top N filter). Labels include the restaurant ID because two pairs of restaurants share a name.
+- Each chart has a one-sentence takeaway as its subtitle, so the four views read as one story. Revenue is stable (Q1), but loyalty tier is a weak proxy for customer value (Q2). Cancellations went back up at the end of 2024 (Q3), and revenue is spread across many restaurants (Q4).
 
 **Measures (DAX)**
 
