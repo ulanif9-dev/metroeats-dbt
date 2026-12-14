@@ -269,7 +269,7 @@ UNION ALL SELECT 'ORDERS', COUNT(*) FROM METROEATS.RAW.ORDERS;     -- 5011
 
 **Step 3. Open the dbt project**
 
-- *Option A, dbt Projects on Snowflake (used for this project):* in Snowsight, create a dbt project workspace from this Git repository (or upload the repository files). `dbt_projects_profiles.yml` already points to `METROEATS.DBT_DEV` with `COMPUTE_WH` and `ACCOUNTADMIN`. Change the role or warehouse there if yours are different.
+- *Option A, dbt Projects on Snowflake (used for this project):* in Snowsight, create a dbt project workspace from this Git repository (or upload the repository files). `dbt_projects_profiles.yml` already points to `METROEATS.DBT_DEV` with `COMPUTE_WH` and `ACCOUNTADMIN`. Change the role or warehouse there if yours are different. The dbt run controls (Build, Run, Test) are in the panel at the bottom of the workspace. If the panel is closed, open it with the panel button in the bottom-left corner.
 - *Option B, dbt Core on your computer:* run `python -m pip install dbt-snowflake`, then create `~/.dbt/profiles.yml`:
 
 ```yaml
