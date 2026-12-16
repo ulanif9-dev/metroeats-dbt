@@ -1,6 +1,6 @@
--- Remove exact duplicate rows and assign a consistent line number within each order.
+-- Remove exact duplicate rows and number the lines within each order.
 -- Flag suspect quantities and mismatches between order and menu restaurants.
--- Preserve unknown values in restaurant comparisons and net amount calculations.
+-- Keep unknown values in restaurant comparisons and net amount.
 -- Exclude tip_amount because tips are not part of item-level revenue.
 
 WITH deduped AS (
@@ -13,9 +13,9 @@ numbered AS (
         *,
         ROW_NUMBER() OVER (
             PARTITION BY order_id
-            ORDER BY item_id ASC,
-                     quantity ASC,
-                     discount_amount ASC NULLS LAST
+            ORDER BY
+                item_id ASC, quantity ASC,
+                discount_amount ASC NULLS LAST
         ) AS line_number
     FROM deduped
 )
@@ -35,10 +35,10 @@ SELECT
     n.payment_method,
     n.order_status,
     m.menu_restaurant_id,
-    CASE
-        WHEN n.quantity = 99 THEN TRUE
-        ELSE FALSE
-    END AS is_suspect_quantity,
+    COALESCE(
+        n.quantity = 99,
+        FALSE
+    ) AS is_suspect_quantity,
     (n.order_restaurant_id <> m.menu_restaurant_id)
         AS is_restaurant_mismatch,
     n.gross_amount - n.discount_amount AS net_amount
